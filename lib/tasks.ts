@@ -16,3 +16,8 @@ export async function createTask(form: FormData) {
   });
   redirect((await headers()).get("referer") ?? "/");
 }
+
+export async function deleteTask(id: number) {
+  tasks.splice(id, 1);
+  redirect((await headers()).get("referer") ?? "/");
+}

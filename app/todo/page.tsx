@@ -1,4 +1,4 @@
-import { createTask, getTasks } from "@/lib/tasks";
+import { createTask, deleteTask, getTasks } from "@/lib/tasks";
 
 export default async function TodoApp() {
   const tasks = await getTasks();
@@ -18,7 +18,14 @@ export default async function TodoApp() {
       </form>
       <ul className="mt-4 list-disc pl-5">
         {tasks.map((task, id) => (
-          <li key={id}>{task.title}</li>
+          <li key={id}>
+            <form action={deleteTask.bind(null, id)}>
+              {task.title}{" "}
+              <button className="ml-2 text-sm text-red-600 underline">
+                Delete task
+              </button>
+            </form>
+          </li>
         ))}
       </ul>
     </>
