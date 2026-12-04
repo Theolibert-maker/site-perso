@@ -12,14 +12,14 @@ export default function Page() {
           type="email"
           name="email"
           className="flex flex-col gap-1 font-semibold"
-          inputClassName="rounded border border-zinc-300 px-3 py-2 font-normal"
+          inputClassName="rounded border border-zinc-300 px-3 py-2 font-normal dark:border-zinc-700"
         />
         <Field
           label="Password"
           type="password"
           name="password"
           className="flex flex-col gap-1 font-semibold"
-          inputClassName="rounded border border-zinc-300 px-3 py-2 font-normal"
+          inputClassName="rounded border border-zinc-300 px-3 py-2 font-normal dark:border-zinc-700"
         />
         <Button type="submit">Log in</Button>
       </form>

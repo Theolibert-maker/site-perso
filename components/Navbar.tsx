@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function Navbar() {
   return (
-    <nav className="border-b border-zinc-200">
+    <nav className="border-b border-zinc-200 dark:border-zinc-800">
       <ul className="mx-auto flex max-w-3xl flex-col gap-2 p-4 sm:flex-row sm:gap-6">
         <li>
           <Link href="/" className="font-semibold">

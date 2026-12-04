@@ -11,14 +11,14 @@ export default function Page() {
           label="Title"
           name="title"
           className="flex flex-col gap-1 font-semibold"
-          inputClassName="rounded border border-zinc-300 px-3 py-2 font-normal"
+          inputClassName="rounded border border-zinc-300 px-3 py-2 font-normal dark:border-zinc-700"
         />
         <label className="flex flex-col gap-1 font-semibold">
           Content
           <textarea
             name="content"
             rows={10}
-            className="rounded border border-zinc-300 px-3 py-2 font-normal"
+            className="rounded border border-zinc-300 px-3 py-2 font-normal dark:border-zinc-700"
           />
         </label>
         <Button type="submit" className="sm:self-end">

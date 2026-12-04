@@ -8,8 +8,8 @@ export default function Page() {
     <Card>
       <header>
         <h1 className="text-3xl font-bold sm:text-4xl">Théo Libert</h1>
-        <p className="mt-1 text-[#2f4a3a]">ADJ COC – RMA, Promotion 66II</p>
-        <p className="mt-1 text-sm text-[#555555]">
+        <p className="mt-1 text-[#2f4a3a] dark:text-[#8fbfa3]">ADJ COC – RMA, Promotion 66II</p>
+        <p className="mt-1 text-sm text-[#555555] dark:text-zinc-400">
           Brussels, Belgium ·{" "}
           <a href="mailto:theo.libert@icloud.com" className="underline">
             theo.libert@icloud.com
