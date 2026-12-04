@@ -1,8 +1,9 @@
 import Link from "next/link";
+import Card from "@/components/Card";
 
 export default function Page() {
   return (
-    <article className="rounded-xl border border-zinc-200 bg-white p-6 text-[#1e1e1e] sm:p-10">
+    <Card>
       <h1 className="text-3xl font-bold sm:text-4xl">Blog</h1>
       <p className="mt-2 text-[#555555]">No posts yet.</p>
       <Link
@@ -11,6 +12,6 @@ export default function Page() {
       >
         New post
       </Link>
-    </article>
+    <Card>
   );
 }

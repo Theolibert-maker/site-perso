@@ -1,10 +1,11 @@
 import CVEntry from "@/components/CVEntry";
 import Section from "@/components/Section";
 import SkillRow from "@/components/SkillRow";
+import Card from "@/components/Card";
 
 export default function Page() {
   return (
-    <article className="rounded-xl border border-zinc-200 bg-white p-6 text-[#1e1e1e] sm:p-10">
+    <Card>
       <header>
         <h1 className="text-3xl font-bold sm:text-4xl">Théo Libert</h1>
         <p className="mt-1 text-[#2f4a3a]">ADJ COC – RMA, Promotion 66II</p>
@@ -142,6 +143,6 @@ export default function Page() {
       <Section title="Sports">
         <p>CrossFit, running, tennis</p>
       </Section>
-    </article>
+    </Card>
   );
 }
