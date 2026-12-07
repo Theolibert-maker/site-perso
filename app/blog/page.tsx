@@ -2,6 +2,8 @@ import Link from "next/link";
 import Card from "@/components/Card";
 import { deletePost, getPosts } from "@/lib/blog";
 
+export const instant = false;
+
 export default async function Page() {
   const posts = await getPosts();
   return (
