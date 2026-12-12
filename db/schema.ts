@@ -1,4 +1,4 @@
-import { boolean, pgTable, text, uuid } from "drizzle-orm/pg-core";
+import { boolean, integer, pgTable, text, uuid } from "drizzle-orm/pg-core";
 
 export const tasksTable = pgTable("tasks", {
   id: uuid().defaultRandom().primaryKey(),
@@ -24,4 +24,13 @@ export const projectsTable = pgTable("projects", {
   title: text().notNull(),
   description: text().notNull(),
   link: text(),
+});
+
+export const cvEntriesTable = pgTable("cv_entries", {
+  id: uuid().defaultRandom().primaryKey(),
+  section: text().notNull(),
+  date: text().notNull().default(""),
+  title: text().notNull(),
+  details: text().notNull().default(""),
+  position: integer().notNull().default(0),
 });
