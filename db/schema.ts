@@ -11,3 +11,10 @@ export const postsTable = pgTable("posts", {
   title: text().notNull(),
   content: text().notNull(),
 });
+
+export const usersTable = pgTable("users", {
+  id: uuid().defaultRandom().primaryKey(),
+  name: text().notNull(),
+  email: text().notNull().unique(),
+  passwordHash: text().notNull(),
+});

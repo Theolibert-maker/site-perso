@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Card from "@/components/Card";
 import Field from "@/components/Field";
 import Button from "@/components/Button";
@@ -23,6 +24,12 @@ export default function Page() {
         />
         <Button type="submit">Log in</Button>
       </form>
+      <p className="mt-4 text-sm">
+        No account yet?{" "}
+        <Link href="/register" className="underline">
+          Register
+        </Link>
+      </p>
     </Card>
   );
 }
