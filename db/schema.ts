@@ -18,3 +18,10 @@ export const usersTable = pgTable("users", {
   email: text().notNull().unique(),
   passwordHash: text().notNull(),
 });
+
+export const projectsTable = pgTable("projects", {
+  id: uuid().defaultRandom().primaryKey(),
+  title: text().notNull(),
+  description: text().notNull(),
+  link: text(),
+});

@@ -20,6 +20,11 @@ export default function Navbar() {
           </Link>
         </li>
         <li>
+          <Link href="/portfolio" className="hover:underline">
+            Portfolio
+          </Link>
+        </li>
+        <li>
           <Link href="/login" className="hover:underline">
             Login
           </Link>
