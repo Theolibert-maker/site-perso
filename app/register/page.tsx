@@ -2,7 +2,7 @@ import Link from "next/link";
 import Card from "@/components/Card";
 import Field from "@/components/Field";
 import Button from "@/components/Button";
-import { registerUser } from "@/lib/users";
+import { register } from "@/lib/users";
 
 export const instant = false;
 
@@ -27,24 +27,18 @@ export default async function RegisterPage(props: RegisterPageProps) {
       )}
       {error === "invalid" && (
         <p className="mt-4 rounded bg-red-100 p-3 text-red-800 dark:bg-red-950 dark:text-red-200">
-          Fill in every field. The password needs at least 8 characters.
+          Enter a valid email (40 characters max) and a password of at least 8
+          characters.
         </p>
       )}
-      <form action={registerUser} className="mt-6 flex max-w-sm flex-col gap-4">
-        <Field
-          label="Name"
-          name="name"
-          required
-          autoComplete="name"
-          className="flex flex-col gap-1 font-semibold"
-          inputClassName="rounded border border-zinc-300 px-3 py-2 font-normal dark:border-zinc-700"
-        />
+      <form action={register} className="mt-6 flex max-w-sm flex-col gap-4">
         <Field
           label="Email"
           type="email"
-          name="email"
+          name="login"
           required
-          autoComplete="email"
+          maxLength={40}
+          autoComplete="username"
           className="flex flex-col gap-1 font-semibold"
           inputClassName="rounded border border-zinc-300 px-3 py-2 font-normal dark:border-zinc-700"
         />
