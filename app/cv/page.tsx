@@ -5,6 +5,7 @@ import SkillRow from "@/components/SkillRow";
 import Card from "@/components/Card";
 import { getCvEntries } from "@/lib/cv";
 import { cvSections } from "@/lib/cvSections";
+import { isAdmin } from "@/lib/users";
 
 export const instant = false;
 
@@ -17,6 +18,7 @@ function toLines(text: string) {
 
 export default async function Page() {
   const entries = await getCvEntries();
+  const admin = await isAdmin();
   return (
     <Card>
       <header>
@@ -34,7 +36,7 @@ export default async function Page() {
 
       {entries.length === 0 && (
         <p className="mt-6 text-[#555555] dark:text-zinc-400">
-          The CV is empty. Go to Edit CV to load it.
+          The CV is empty.
         </p>
       )}
 
@@ -76,12 +78,14 @@ export default async function Page() {
         );
       })}
 
-      <Link
-        href="/cv/edit"
-        className="mt-8 inline-block text-sm text-[#555555] underline dark:text-zinc-400"
-      >
-        Edit CV
-      </Link>
+      {admin && (
+        <Link
+          href="/cv/edit"
+          className="mt-8 inline-block text-sm text-[#555555] underline dark:text-zinc-400"
+        >
+          Edit CV
+        </Link>
+      )}
     </Card>
   );
 }

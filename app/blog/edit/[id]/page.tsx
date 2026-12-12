@@ -2,7 +2,9 @@ import { notFound } from "next/navigation";
 import Card from "@/components/Card";
 import Field from "@/components/Field";
 import Button from "@/components/Button";
+import LoginRequired from "@/components/LoginRequired";
 import { editPost, getPost } from "@/lib/blog";
+import { isAdmin } from "@/lib/users";
 
 export const instant = false;
 
@@ -11,6 +13,9 @@ type EditPostPageProps = {
 };
 
 export default async function EditPostPage(props: EditPostPageProps) {
+  if (!(await isAdmin())) {
+    return <LoginRequired />;
+  }
   const id = (await props.params).id;
   const post = await getPost(id);
   if (!post) {

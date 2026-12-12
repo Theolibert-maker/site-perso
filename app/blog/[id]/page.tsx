@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Card from "@/components/Card";
 import { getPost } from "@/lib/blog";
+import { isAdmin } from "@/lib/users";
 
 export const instant = false;
 
@@ -15,6 +16,7 @@ export default async function BlogPostPage(props: BlogPostPageProps) {
   if (!post) {
     notFound();
   }
+  const admin = await isAdmin();
   return (
     <Card>
       <Link
@@ -25,12 +27,14 @@ export default async function BlogPostPage(props: BlogPostPageProps) {
       </Link>
       <h1 className="mt-2 text-3xl font-bold sm:text-4xl">{post.title}</h1>
       <p className="mt-4 whitespace-pre-line">{post.content}</p>
-      <Link
-        href={`/blog/edit/${post.id}`}
-        className="mt-6 inline-block rounded border border-[#2f4a3a] px-4 py-2 text-[#2f4a3a] dark:border-[#8fbfa3] dark:text-[#8fbfa3]"
-      >
-        Edit
-      </Link>
+      {admin && (
+        <Link
+          href={`/blog/edit/${post.id}`}
+          className="mt-6 inline-block rounded border border-[#2f4a3a] px-4 py-2 text-[#2f4a3a] dark:border-[#8fbfa3] dark:text-[#8fbfa3]"
+        >
+          Edit
+        </Link>
+      )}
     </Card>
   );
 }

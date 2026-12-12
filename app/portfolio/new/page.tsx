@@ -1,9 +1,16 @@
 import Card from "@/components/Card";
 import Field from "@/components/Field";
 import Button from "@/components/Button";
+import LoginRequired from "@/components/LoginRequired";
 import { createProject } from "@/lib/projects";
+import { isAdmin } from "@/lib/users";
 
-export default function NewProjectPage() {
+export const instant = false;
+
+export default async function NewProjectPage() {
+  if (!(await isAdmin())) {
+    return <LoginRequired />;
+  }
   return (
     <Card>
       <h1 className="text-3xl font-bold">New project</h1>

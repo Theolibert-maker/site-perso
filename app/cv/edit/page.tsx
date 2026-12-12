@@ -2,6 +2,7 @@ import Link from "next/link";
 import Button from "@/components/Button";
 import Card from "@/components/Card";
 import CvEntryFields from "@/components/CvEntryFields";
+import LoginRequired from "@/components/LoginRequired";
 import Section from "@/components/Section";
 import {
   addCvEntry,
@@ -11,10 +12,14 @@ import {
   loadDefaultCv,
 } from "@/lib/cv";
 import { cvSections, layoutHints } from "@/lib/cvSections";
+import { isAdmin } from "@/lib/users";
 
 export const instant = false;
 
 export default async function EditCvPage() {
+  if (!(await isAdmin())) {
+    return <LoginRequired />;
+  }
   const entries = await getCvEntries();
   return (
     <Card>

@@ -1,11 +1,13 @@
 import Link from "next/link";
 import Card from "@/components/Card";
 import { deletePost, getPosts } from "@/lib/blog";
+import { isAdmin } from "@/lib/users";
 
 export const instant = false;
 
 export default async function Page() {
   const posts = await getPosts();
+  const admin = await isAdmin();
   return (
     <Card>
       <h1 className="text-3xl font-bold sm:text-4xl">Blog</h1>
@@ -24,18 +26,24 @@ export default async function Page() {
             >
               {post.title}
             </Link>
-            <form action={deletePost.bind(null, post.id)}>
-              <button className="text-sm text-red-600 underline">Delete</button>
-            </form>
+            {admin && (
+              <form action={deletePost.bind(null, post.id)}>
+                <button className="text-sm text-red-600 underline">
+                  Delete
+                </button>
+              </form>
+            )}
           </li>
         ))}
       </ul>
-      <Link
-        href="/blog/new"
-        className="mt-6 inline-block rounded bg-[#2f4a3a] px-4 py-2 text-white"
-      >
-        New post
-      </Link>
+      {admin && (
+        <Link
+          href="/blog/new"
+          className="mt-6 inline-block rounded bg-[#2f4a3a] px-4 py-2 text-white"
+        >
+          New post
+        </Link>
+      )}
     </Card>
   );
 }

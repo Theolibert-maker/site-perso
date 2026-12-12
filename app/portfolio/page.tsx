@@ -1,11 +1,13 @@
 import Link from "next/link";
 import Card from "@/components/Card";
 import { deleteProject, getProjects } from "@/lib/projects";
+import { isAdmin } from "@/lib/users";
 
 export const instant = false;
 
 export default async function PortfolioPage() {
   const projects = await getProjects();
+  const admin = await isAdmin();
   return (
     <Card>
       <h1 className="text-3xl font-bold sm:text-4xl">Portfolio</h1>
@@ -35,24 +37,28 @@ export default async function PortfolioPage() {
                   View project
                 </a>
               )}
-              <form
-                action={deleteProject.bind(null, project.id)}
-                className="ml-auto"
-              >
-                <button className="text-sm text-red-600 underline">
-                  Delete
-                </button>
-              </form>
+              {admin && (
+                <form
+                  action={deleteProject.bind(null, project.id)}
+                  className="ml-auto"
+                >
+                  <button className="text-sm text-red-600 underline">
+                    Delete
+                  </button>
+                </form>
+              )}
             </div>
           </li>
         ))}
       </ul>
-      <Link
-        href="/portfolio/new"
-        className="mt-6 inline-block rounded bg-[#2f4a3a] px-4 py-2 text-white"
-      >
-        Add project
-      </Link>
+      {admin && (
+        <Link
+          href="/portfolio/new"
+          className="mt-6 inline-block rounded bg-[#2f4a3a] px-4 py-2 text-white"
+        >
+          Add project
+        </Link>
+      )}
     </Card>
   );
 }

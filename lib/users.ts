@@ -75,3 +75,8 @@ export async function getCurrentUser() {
   const correct = await compare(secret + login, signature);
   return correct ? login : null;
 }
+
+export async function isAdmin() {
+  const user = await getCurrentUser();
+  return user !== null && user === process.env.ADMIN_LOGIN;
+}
