@@ -4,7 +4,9 @@ export default function Page() {
   return (
     <Card>
       <h1 className="text-3xl font-bold sm:text-4xl">Théo Libert</h1>
-      <p className="mt-1 text-[#2f4a3a] dark:text-[#8fbfa3]">ADJ COC – RMA, Promotion 66II</p>
+      <p className="mt-1 text-[#2f4a3a] dark:text-[#8fbfa3]">
+        ADJ COC – RMA, Promotion 66II
+      </p>
       <p className="mt-4">
         Industrial engineering student in electronics at ECAM Brussels and
         officer cadet at the Royal Military Academy. Welcome to my personal
