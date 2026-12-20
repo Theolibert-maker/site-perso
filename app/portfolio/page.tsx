@@ -38,10 +38,15 @@ export default async function PortfolioPage() {
                 </a>
               )}
               {admin && (
-                <form
-                  action={deleteProject.bind(null, project.id)}
-                  className="ml-auto"
+                <Link
+                  href={`/portfolio/edit/${project.id}`}
+                  className="ml-auto text-sm underline"
                 >
+                  Edit
+                </Link>
+              )}
+              {admin && (
+                <form action={deleteProject.bind(null, project.id)}>
                   <button className="text-sm text-red-600 underline">
                     Delete
                   </button>
