@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Personal website of Théo Libert
 
-## Getting Started
+I built this site during the Web Technologies course at ECAM (3BE). It has my CV, a blog, a portfolio and a to-do list. The content is stored in PostgreSQL and I can edit it from the site once I am logged in as admin.
 
-First, run the development server:
+## Stack
+
+- Next.js 16 with the App Router (server components and server actions)
+- Tailwind CSS 4 for the style, with a dark mode
+- Drizzle ORM and PostgreSQL 18
+- Docker Compose to run the site, the database and Adminer
+
+## Run it with Docker
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cp .env.example .env
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `.env`, replace every `change_me` and put your email address in `ADMIN_LOGIN`. The password appears twice, in `POSTGRES_PASSWORD` and in `DATABASE_URL`: use the same value in both.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+docker compose up --build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The site is on http://localhost:3000 and Adminer on http://localhost:8080. When the `web` container starts, it runs `drizzle-kit push` to create the tables, then it starts Next.js.
 
-## Learn More
+## Admin account
 
-To learn more about Next.js, take a look at the following resources:
+Go to `/register` and create an account with the email you put in `ADMIN_LOGIN`. Only this account can add, edit or delete content. Any other account can log in but sees the site like a visitor.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Passwords are hashed with bcrypt. The session is a cookie signed with `SECRET`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Run it for development
 
-## Deploy on Vercel
+```bash
+docker compose up -d db
+npm install
+npx drizzle-kit push
+npm run dev
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Pages
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Page                      | Address                                  | Admin only |
+| ------------------------- | ---------------------------------------- | ---------- |
+| Home                      | `/`                                      |            |
+| CV                        | `/cv`                                    |            |
+| Edit the CV               | `/cv/edit`                               | yes        |
+| Blog                      | `/blog`, `/blog/[id]`                    |            |
+| New post, edit post       | `/blog/new`, `/blog/edit/[id]`           | yes        |
+| Portfolio                 | `/portfolio`                             |            |
+| New project, edit project | `/portfolio/new`, `/portfolio/edit/[id]` | yes        |
+| To-do list                | `/todo`                                  | yes        |
+| Login, register           | `/login`, `/register`                    |            |
+
+## Folders
+
+- `app/`: one folder per page
+- `components/`: the components shared by the pages (card, button, form fields, navbar, footer)
+- `lib/`: the server functions that read and write the database
+- `db/`: the Drizzle schema and the database connection
